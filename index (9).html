@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>mensaje.exe 💚</title>
+  <style>
+    body {
+      margin: 0;
+      background-color: #000;
+      color: #00ff66;
+      font-family: "Courier New", monospace;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+
+    .container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 30px;
+      max-width: 1000px;
+      text-align: center;
+    }
+
+    .image {
+      width: 280px;
+      height: 280px;
+      background-image: url('https://raw.githubusercontent.com/valenexe24/index.html/main/e4ef8e5ef11527294abb601813b6cb81.jpg');
+      background-size: cover;
+      background-position: center;
+      border: 2px solid #00ff66;
+      border-radius: 10px;
+      box-shadow: 0 0 25px #00ff66;
+      flex-shrink: 0;
+    }
+
+    .terminal {
+      background: rgba(0, 15, 0, 0.8);
+      border: 1px solid #00ff66;
+      border-radius: 6px;
+      padding: 20px;
+      box-shadow: 0 0 25px rgba(0,255,100,0.3);
+      font-size: 1.1rem;
+      width: 100%;
+      max-width: 600px;
+      min-height: 280px;
+      max-height: 80vh; /* para que no corte en iPhone */
+      overflow-y: auto;
+      position: relative;
+      box-sizing: border-box;
+      word-wrap: break-word;
+      text-align: left;
+    }
+
+    .terminal::before {
+      content: "root@valen:~$";
+      display: block;
+      color: #00ff66;
+      margin-bottom: 10px;
+    }
+
+    button {
+      margin-top: 15px;
+      padding: 8px 16px;
+      border: 1px solid #00ff66;
+      background: transparent;
+      color: #00ff66;
+      font-family: inherit;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+
+    button:hover {
+      background: #00ff66;
+      color: #000;
+    }
+
+    .cursor {
+      display: inline-block;
+      width: 10px;
+      background: #00ff66;
+      animation: blink 1s infinite;
+      margin-left: 4px;
+      vertical-align: middle;
+    }
+
+    @keyframes blink {
+      0%, 50% { opacity: 1; }
+      50.01%, 100% { opacity: 0; }
+    }
+
+    @media (max-width: 700px) {
+      body {
+        flex-direction: column;
+        justify-content: flex-start;
+        padding: 30px 10px;
+      }
+
+      .container {
+        flex-direction: column;
+        gap: 20px;
+        width: 100%;
+      }
+
+      .image {
+        width: 200px;
+        height: 200px;
+      }
+
+      .terminal {
+        width: 95%;
+        font-size: 1rem;
+        min-height: 260px;
+      }
+
+      button {
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="image"></div>
+
+    <div class="terminal" id="terminal">
+      <div id="output"></div>
+      <button id="btn">ejecutar mensaje.sh</button>
+    </div>
+  </div>
+
+  <script>
+    const texto = [
+      "Compilando datos... ",
+      "ERROR! (el huevo no es un lácteo xD)",
+      "Brisita/Naomi: ",
+      "> Las extraño más de lo que puedo escribir en código...",
+      `> A medida que te fuí conociendo empezaste a ablandar mi corazoncito...
+Sos una mujer hermosa, disciplinada, fuerte y hasta sensible...
+y verdaderamente eso a mí me vuelve loco.`,
+      `> Me encantaría seguir compartiendo amor, risas y cariño con vos,
+siempre y cuando me lo permitas. Sé que hay cosas en las que fallo,
+pero es mi manera de aprender, me dolería no seguir conociéndote.`,
+      "> Espero que estés bien <3 (ganales a todos) :)",
+      "> Te amo muchísimo ",
+      "> Atte: valen.exe "
+    ];
+
+    const btn = document.getElementById("btn");
+    const output = document.getElementById("output");
+
+    function typeLine(line, delay) {
+      return new Promise(resolve => {
+        let i = 0;
+        const cursor = document.createElement("span");
+        cursor.classList.add("cursor");
+        const lineEl = document.createElement("div");
+        output.appendChild(lineEl);
+        output.scrollTop = output.scrollHeight;
+
+        function type() {
+          if (i < line.length) {
+            lineEl.textContent += line.charAt(i++);
+            output.scrollTop = output.scrollHeight;
+            setTimeout(type, delay);
+          } else {
+            lineEl.appendChild(cursor);
+            setTimeout(() => {
+              cursor.remove();
+              resolve();
+            }, 500);
+          }
+        }
+        type();
+      });
+    }
+
+    async function runMessage() {
+      btn.style.display = "none";
+      output.innerHTML = "";
+      for (let i = 0; i < texto.length; i++) {
+        await typeLine(texto[i], 40);
+      }
+      btn.style.display = "block";
+      btn.textContent = "reiniciar";
+    }
+
+    btn.addEventListener("click", runMessage);
+  </script>
+</body>
+</html>
